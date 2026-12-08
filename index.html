@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlockPop indir | Nope Games</title>
+<meta name="description" content="BlockPop blok bulmaca oyunu. Google Play ve App Store'dan indir.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:image" content="https://nopegames.github.io/BlockPop/icon.png">
+<meta property="og:title" content="BlockPop">
+<meta property="og:description" content="Blok bulmaca oyunu. Google Play ve App Store'dan indir.">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+         background: linear-gradient(180deg, #1a3ab8, #1896e4); color: #fff;
+         font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center; }
+  main { width: 100%; max-width: 360px; }
+  .icon { display: block; margin: 0 auto 16px; border-radius: 28px; box-shadow: 0 12px 28px rgba(4, 14, 60, .45); }
+  h1 { font-size: 48px; letter-spacing: -1px; margin-bottom: 4px; }
+  p { opacity: .9; margin-bottom: 28px; }
+  a.btn { display: block; text-decoration: none; padding: 16px; margin-bottom: 14px; border-radius: 16px;
+          font-weight: 700; background: #fff; color: #14265f; }
+  a.btn:focus-visible { outline: 3px solid #ffd43b; outline-offset: 3px; }
+  small { display: block; margin-top: 18px; opacity: .8; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="icon.png" width="128" height="128" alt="BlockPop oyun ikonu">
+  <h1>BlockPop</h1>
+  <p>Mağazanı seç ve indir. Yüklüyse güncellemen yeterli.<br>Get the latest version.</p>
+  <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.onur.blockpop">Google Play'den indir</a>
+  <a class="btn" id="apple" href="#" hidden>App Store'dan indir</a>
+  <small>Nope Games · Hard to say nope.</small>
+</main>
+<script>
+  // App Store Connect > Uygulama Bilgileri > "Apple ID" numarası buraya yazılacak (yalnız rakamlar).
+  var APPLE_ID = "6773895746";
+
+  var apple = document.getElementById("apple");
+  var play = document.getElementById("play");
+  var appleUrl = APPLE_ID ? "https://apps.apple.com/app/id" + APPLE_ID : "";
+  if (appleUrl) { apple.href = appleUrl; apple.hidden = false; }
+
+  // Telefona göre doğrudan mağazaya yönlendir; bilgisayarda iki düğme de görünür.
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (/Android/i.test(ua)) location.replace(play.href);
+  else if (isIOS && appleUrl) location.replace(appleUrl);
+</script>
+</body>
+</html>
